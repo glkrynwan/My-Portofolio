@@ -1082,7 +1082,6 @@
                 <li><a href="#about" class="nav-link">Tentang</a></li>
                 <li><a href="#education" class="nav-link">Pendidikan</a></li>
                 <li><a href="#skills" class="nav-link">Keterampilan</a></li>
-                <li><a href="#services" class="nav-link">Layanan</a></li>
                 <li><a href="#projects" class="nav-link">Proyek</a></li>
                 <li><a href="#contact" class="nav-link">Kontak</a></li>
             </ul>
@@ -1286,24 +1285,36 @@
         </section>
         
         
+<section class="section" id="contact">
+    <div class="container">
+        <h2 class="section-title">Hubungi Saya</h2>
 
-        <section class="section" id="contact">
-            <div class="container">
-                <h2 class="section-title">Hubungi kami</h2>
-                <form class="contact-form" action="mailto:muhammadgalilkurniawan@gmail.com" method="post" enctype="text/plain">
-                    <div class="form-group">
-                        <input type="text" name="name" class="form-control" placeholder="Nama Anda" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="email" name="email" class="form-control" placeholder="Email Anda" required>
-                    </div>
-                    <div class="form-group">
-                        <textarea name="message" class="form-control" placeholder="Pesan Anda" required></textarea>
-                    </div>
-                    <button type="submit" class="submit-btn">Kirim Pesan</button>
-                </form>
+        <form class="contact-form" id="contactForm">
+            <div class="form-group">
+                <input
+                    type="text"
+                    id="name"
+                    class="form-control"
+                    placeholder="Nama Anda"
+                    required
+                >
             </div>
-        </section>
+
+            <div class="form-group">
+                <textarea
+                    id="message"
+                    class="form-control"
+                    placeholder="Tulis pesan Anda"
+                    required
+                ></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Kirim Pesan via WhatsApp
+            </button>
+        </form>
+    </div>
+</section>
         
     </main>
 
@@ -1332,11 +1343,11 @@
                 var typed = new Typed('#typed-output', {
                     strings: [
                         "Cybersecurity Enthusiast",
-                        "OSINT Specialist",
-                        "Digital Investigator",
-                        "CTF Challenger",
-                        "Python Programmer",
-                        "Web Developer"
+                        "Problem Solver",
+                        "Web Developer",
+                        "Technology Enthusiast",
+                        "Game Developer",
+                        "Software Developer"
                     ],
                     typeSpeed: 50,
                     backSpeed: 30,
@@ -1440,7 +1451,22 @@
                     }
                 });
             });
-            
+
+			document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    const phone = "6288293499368"; // Ganti dengan nomor WA kamu
+
+    const text = `Halo, saya ${name}.\n\n${message}`;
+
+    const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+
+    window.open(url, "_blank");
+});
+			
             // --- Back to Top Button ---
             const backToTopButton = document.getElementById('back-to-top');
             window.addEventListener('scroll', () => {
